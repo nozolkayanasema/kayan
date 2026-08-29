@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نُزل كيان العاصمة للشقق المفروشة</title>
+    <!-- Font Awesome Icons & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;     /* أزرق داكن فاخر */
+            --accent: #d4af37;      /* لمسة ذهبية */
+            --accent-hover: #b89628;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-title i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .logo-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search Filter Bar */
+        .search-bar {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: end;
+            margin-bottom: 2.5rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .btn-search {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-search:hover {
+            background: var(--accent-hover);
+            color: white;
+        }
+
+        /* Property Details & Gallery Section */
+        .property-details {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius);
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-thumbs img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+
+        .gallery-thumbs img:hover, .gallery-thumbs img.active {
+            opacity: 1;
+            border: 2px solid var(--accent);
+        }
+
+        .apartment-specs {
+            display: flex;
+            gap: 2rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .spec-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Multi-Step Booking Flow */
+        .booking-flow {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .unit-card {
+            border: 2px solid #e2e8f0;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .unit-card:hover, .unit-card.selected {
+            border-color: var(--accent);
+            background-color: #fefce8;
+        }
+
+        .btn-step {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .btn-step:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Map & Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-card, .map-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .info-section { grid-template-columns: 1fr; }
+            .gallery-main { height: 250px; }
+            header { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="logo-title">
+            <i class="fa-solid fa-building"></i>
+            <h1>نُزل كيان العاصمة للشقق المفروشة</h1>
+        </div>
+        <nav>
+            <a href="#details">التفاصيل</a>
+            <a href="#booking">الحجز</a>
+            <a href="#faq">الأسئلة الشائعة</a>
+            <a href="#contact">التواصل</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <div class="form-group">
+                <label>نوع الشقة</label>
+                <select>
+                    <option>شقة فاخرة (3 غرف + 3 حمامات + مطبخ)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>تاريخ الوصول</label>
+                <input type="date">
+            </div>
+            <div class="form-group">
+                <label>تاريخ المغادرة</label>
+                <input type="date">
+            </div>
+            <button class="btn-search"><i class="fa-solid fa-magnifying-glass"></i> بحث عن المتاح</button>
+        </div>
+
+        <!-- Apartment Details & Interactive Gallery -->
+        <section id="details" class="property-details">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">تفاصيل الشقة الفاخرة</h2>
+            <img id="mainImg" class="gallery-main" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" alt="صورة الشقة الرئيسية">
+            
+            <div class="gallery-thumbs">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" onclick="changeImage(this.src)" class="active" alt="صورة 1">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" onclick="changeImage(this.src)" alt="صورة 2">
+                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800" onclick="changeImage(this.src)" alt="صورة 3">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800" onclick="changeImage(this.src)" alt="صورة 4">
+            </div>
+
+            <div class="apartment-specs">
+                <div class="spec-item"><i class="fa-solid fa-bed"></i> 3 غرف نوم مفروشة</div>
+                <div class="spec-item"><i class="fa-solid fa-bath"></i> 3 حمامات مودرن</div>
+                <div class="spec-item"><i class="fa-solid fa-kitchen-set"></i> مطبخ متكامل</div>
+                <div class="spec-item"><i class="fa-solid fa-wifi"></i> إنترنت سريع مجاني</div>
+            </div>
+            <p style="color: var(--text-light);">تمتع بإقامة مريحة في نُزل كيان العاصمة. شققنا المفروشة بالكامل تقدم لك أفضل مستويات الفخامة والراحة القريبة من كافة الخدمات والأسواق التجارية.</p>
+        </section>
+
+        <!-- Booking Workflow -->
+        <section id="booking" class="booking-flow">
+            <!-- Step 1: Guest Count -->
+            <div id="step1" class="step-panel active">
+                <h3 style="color: var(--primary);">الخطوة 1: تحديد عدد أفراد الأسرة</h3>
+                <div class="form-group" style="margin-top: 1rem; max-width: 300px;">
+                    <label>عدد الأفراد</label>
+                    <input type="number" id="guestCount" min="1" max="10" value="1">
+                </div>
+                <button class="btn-step" onclick="goToStep(2)">متابعة لاختيار رقم الشقة</button>
+            </div>
+
+            <!-- Step 2: Unit Selection -->
+            <div id="step2" class="step-panel">
+                <h3 style="color: var(--primary);">الخطوة 2: اختيار رقم الشقة</h3>
+                <p style="font-size: 0.9rem; color: var(--text-light);">اختر إحدى الشقق المتاحة حالياً:</p>
+                <div class="unit-grid">
+                    <div class="unit-card" onclick="selectUnit(this, '101')">شقة 101</div>
+                    <div class="unit-card" onclick="selectUnit(this, '102')">شقة 102</div>
+                    <div class="unit-card" onclick="selectUnit(this, '201')">شقة 201</div>
+                    <div class="unit-card" onclick="selectUnit(this, '202')">شقة 202</div>
+                </div>
+                <button class="btn-step" onclick="goToStep(3)">تأكيد الشقة والمتابعة</button>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div id="step3" class="step-panel">
+                <h3 style="color: var(--primary);">الخطوة 3: تأكيد الحجز المبدئي</h3>
+                <div style="background: var(--bg-light); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>العمارة:</strong> نُزل كيان العاصمة</p>
+                    <p><strong>الشقة المحددة:</strong> <span id="summaryUnit">-</span></p>
+                    <p><strong>عدد الأفراد:</strong> <span id="summaryGuests">-</span></p>
+                </div>
+                <button class="btn-step" onclick="goToStep(4)">إدخال البيانات الشخصية والدفع</button>
+            </div>
+
+            <!-- Step 4: Personal Info & Payment -->
+            <div id="step4" class="step-panel">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">الخطوة 4: البيانات الشخصية وطريقة الدفع</h3>
+                <form id="bookingForm" onsubmit="handleFormSubmit(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>الاسم الكامل</label>
+                            <input type="text" required placeholder="أدخل اسمك الثلاثي">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهوية / الإقامة</label>
+                            <input type="text" required placeholder="رقم الهوية الوطنية أو الإقامة">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الجوال</label>
+                            <input type="tel" required placeholder="05xxxxxxxx">
+                        </div>
+                        <div class="form-group">
+                            <label>الجنسية</label>
+                            <input type="text" required placeholder="الجنسية">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>طريقة الدفع</label>
+                            <select required>
+                                <option value="">اختر طريقة الدفع</option>
+                                <option value="cash">نقداً عند الوصول</option>
+                                <option value="transfer">تحويل بنكي</option>
+                                <option value="online">دفع إلكتروني (مدى / فيزا)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-step" style="background: var(--accent); color: var(--primary); margin-top: 1.5rem; width: 100%;">تأكيد ونهاية الحجز</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Info & FAQ Section -->
+        <div id="faq" class="info-section">
+            <div class="faq-card">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fa-solid fa-circle-question" style="color: var(--accent);"></i> الشروط والأسئلة الشائعة</h3>
+                <p><strong>ساعة الدخول والمغادرة:</strong> الدخول من 4:00 مساءً، والمغادرة حتى 2:00 ظهراً.</p>
+                <br>
+                <p><strong>سياسة الإلغاء:</strong> إلغاء مجاني قبل 24 ساعة من موعد الحجز.</p>
+                <br>
+                <p><strong>التأمين:</strong> يتطلب إبراز الهوية الوطنية أو الإقامة الرسمية عند الاستلام.</p>
+            </div>
+
+            <div id="contact" class="map-card">
+                <h3 style="color: var(--primary);"><i class="fa-solid fa-location-dot" style="color: var(--accent);"></i> خريطة الوصول والتواصل</h3>
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-map-location-dot" style="font-size: 2rem; margin-left: 0.5rem;"></i>
+                    خريطة تفاعلية للوصول للوحدة والخدمات المجاورة
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.95rem;">
+                    <p><i class="fa-solid fa-phone" style="color: var(--accent);"></i> <strong>للتواصل:</strong> 966500000000+</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/966500000000?text=السلام%20عليكم،%20أود%20الاستفسار%20عن%20حجز%20شقة%20في%20نُزل%20كيان%20العاصمة" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let selectedUnitNum = '';
+
+        // Gallery Switcher
+        function changeImage(src) {
+            document.getElementById('mainImg').src = src;
+            document.querySelectorAll('.gallery-thumbs img').forEach(img => img.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Booking Flow Navigation
+        function goToStep(step) {
+            if (step === 3 && !selectedUnitNum) {
+                alert('يرجى اختيار رقم الشقة أولاً');
+                return;
+            }
+
+            if (step === 3) {
+                document.getElementById('summaryGuests').innerText = document.getElementById('guestCount').value;
+                document.getElementById('summaryUnit').innerText = selectedUnitNum;
+            }
+
+            document.querySelectorAll('.step-panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function selectUnit(element, unitNumber) {
+            document.querySelectorAll('.unit-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedUnitNum = unitNumber;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('تم تسجيل طلب الحجز بنجاح في نُزل كيان العاصمة! سنتواصل معك قريباً للتأكيد.');
+        }
+    </script>
+</body>
+</html>
